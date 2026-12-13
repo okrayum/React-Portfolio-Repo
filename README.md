@@ -36,7 +36,7 @@ To get started with this portfolio, follow these steps:
 
 You can also view the live demo on GitHub Pages:
 
-[React Portfolio Demo](https://okrayum.github.io/React-Portfolio-Repo)
+[Live portfolio](https://jasonmorgan.dev)
 
 ## Learn More
 
