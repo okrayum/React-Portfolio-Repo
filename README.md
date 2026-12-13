@@ -32,11 +32,9 @@ To get started with this portfolio, follow these steps:
 
    Open [http://localhost:3000](http://localhost:3000) to view it in your browser. The page will reload when you make changes.
 
-## Live Demo
+## Contact
 
-You can also view the live demo on GitHub Pages:
-
-[Live portfolio](https://jasonmorgan.dev)
+[Contact Jason](https://jasonmorgan.dev)
 
 ## Learn More
 
