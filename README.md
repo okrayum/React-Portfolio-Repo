@@ -1,10 +1,10 @@
-# React Portfolio
+# Jason Morgan’s personal site
 
-This is a simple React portfolio created with Create React App.
+Source code for [jasonmorgan.dev](https://jasonmorgan.dev), built with React and Create React App.
 
 ## Getting Started
 
-To get started with this portfolio, follow these steps:
+To run the site locally:
 
 1. **Clone the repository:**
 
@@ -45,7 +45,7 @@ To learn more about React and Create React App, check out the following document
 
 ## Deployment
 
-For information on how to deploy a Create React App project, refer to the [deployment documentation](https://facebook.github.io/create-react-app/docs/deployment).
+On pushes to `main`, [GitHub Actions](.github/workflows/deploy.yml) builds the site and publishes it to GitHub Pages from the `gh-pages` branch.
 
 ## Troubleshooting
 
