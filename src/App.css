@@ -1,8 +1,10 @@
 :root {
-  --primary-bg: #003366;
-  --secondary-bg: #4a4a4a;
-  --text-color: #f0f0f0;
-  --font-family: 'Nunito', Tahoma, Geneva, Verdana, sans-serif;
+  --primary-bg: #0b1b30;
+  --secondary-bg: #14283f;
+  --surface-bg: #142c46;
+  --surface-border: #46617e;
+  --text-color: #edf3fa;
+  --font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 *, body, html, ::before, ::after {
@@ -30,9 +32,27 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 #home, #about, #projects, #contact { scroll-margin-top: 1rem; }
 
+h1, h2, h3 { line-height: 1.2; font-weight: 700; letter-spacing: -0.025em; }
+.navbar { box-shadow: none; border-right: 1px solid #31465e; }
+.navbar a { font-weight: 600; font-size: 0.85rem; letter-spacing: 0.025em; }
+.navbar a:hover { background: #203c5d; color: #fff; }
+.main img { border-radius: 12px; box-shadow: 0 8px 24px #0003; }
+.hero-links a { border-color: #718ca9; border-radius: 10px; font-weight: 500; }
+.hero-links a:hover { background: #203c5d; }
+.about { min-height: 0; padding: 3rem 2rem; }
+.aboutMe { text-align: left; }
+.work-card { background: var(--surface-bg); border-color: var(--surface-border); border-radius: 12px; }
+.contact { min-height: 0; padding: 3rem 2rem 1.25rem; }
+.contactDetails, .contact .aboutContact, .contact .socialIcons { max-width: 48rem; }
+.socialIcons { justify-content: center; }
+.socialIcons a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+.socialIcons svg { width: 28px; height: 28px; }
+.contact .socialIcons { height: auto; gap: 0.75rem; margin-top: 1rem; }
+.contact .socialIcons a { margin: 0; }
+
 @media (max-width: 600px) {
   :root { --mobile-nav-height: 2.25rem; }
-  .navbar { height: var(--mobile-nav-height); }
+  .navbar { height: var(--mobile-nav-height); border-right: 0; border-bottom: 1px solid #31465e; box-shadow: none; }
   #home { scroll-margin-top: 0; }
   #about, #projects, #contact { scroll-margin-top: var(--mobile-nav-height); }
 
