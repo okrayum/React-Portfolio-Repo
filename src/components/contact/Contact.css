@@ -20,6 +20,7 @@
 }
 
 .contactDetails {
+  overflow-wrap: anywhere;
   margin-top: 2.5rem;
   width: 75%;
   display: flex;

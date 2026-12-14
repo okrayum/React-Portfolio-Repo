@@ -9,7 +9,7 @@
   width: 8.5rem;
   overflow-y: auto;
   box-shadow: 5px 5px 5px 0px rgba(0, 0, 0, 0.5);
-  background-color: inherit;
+  background-color: var(--primary-bg);
 }
 
 .navbar img {
@@ -52,9 +52,14 @@ nav a {
   justify-content: center;
 }
 
-a:hover {
+.navbar a:hover {
   background-color: rgba(255, 255, 255, 0.750);
   color: black;
+}
+
+@media (max-height: 500px) and (min-width: 601px) {
+  .navbar .image { display: none; }
+  .navbar .nav { height: 100%; }
 }
 
 @media (max-width: 600px) {

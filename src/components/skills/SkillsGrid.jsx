@@ -46,7 +46,7 @@ const SkillsGrid = () => {
       </div>
 
       <div data-tooltip-id="python" data-tooltip-content="Python"  className="grid-item">
-        <SiPython size={100} />
+        <SiPython size={100} aria-label="Python" />
         <Tooltip id="python" />
       </div>
 
@@ -66,7 +66,7 @@ const SkillsGrid = () => {
       </div>
 
       <div data-tooltip-id="jira" data-tooltip-content="Jira"  className="grid-item">
-        <SiJira size={100} />
+        <SiJira size={100} aria-label="Jira" />
         <Tooltip id="jira" />
       </div>
     </div>

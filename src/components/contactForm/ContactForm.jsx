@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
 import emailjs from '@emailjs/browser';
+import ReCAPTCHA from 'react-google-recaptcha';
 import { FaRegPaperPlane } from 'react-icons/fa';
 import './ContactForm.css';
 
@@ -9,8 +10,11 @@ const SERVICE_ID = process.env.REACT_APP_EMAILJS_SERVICE_ID || 'service_202b9kd'
 const TEMPLATE_ID = process.env.REACT_APP_EMAILJS_TEMPLATE_ID || 'contact_form';
 const PUBLIC_KEY = process.env.REACT_APP_EMAILJS_PUBLIC_KEY || 'Ubq4JpNUBULRGXDiP';
 
-const ContactForm = () => {
+const ContactForm = ({ captchaSiteKey = process.env.REACT_APP_RECAPTCHA_SITE_KEY }) => {
   const formRef = useRef();
+  const captchaRef = useRef();
+  const [captchaToken, setCaptchaToken] = useState(null);
+  const [captchaError, setCaptchaError] = useState(false);
   const [isValidEmail, setIsValidEmail] = useState(true);
   const [status, setStatus] = useState('idle'); // idle | sending | sent | error
 
@@ -26,7 +30,7 @@ const ContactForm = () => {
     e.preventDefault();
 
     // Check if the email is valid before submitting the form
-    if (!isValidEmail) {
+    if (!isValidEmail || status === 'sending' || (captchaSiteKey && !captchaToken)) {
       return;
     }
 
@@ -46,6 +50,12 @@ const ContactForm = () => {
     } catch (error) {
       console.error('Error sending email:', error.text);
       setStatus('error');
+    } finally {
+      // Tokens are single-use; require a fresh verification for every attempt.
+      if (captchaSiteKey) {
+        captchaRef.current?.reset();
+        setCaptchaToken(null);
+      }
     }
   };
 
@@ -79,7 +89,25 @@ const ContactForm = () => {
         <textarea rows={3} type="text" id="message" name="message" placeholder="Message" required />
       </div>
 
-      <button type="submit" disabled={status === 'sending'}>
+      {captchaSiteKey && (
+        <div className="captcha-check">
+          <ReCAPTCHA
+            ref={captchaRef}
+            sitekey={captchaSiteKey}
+            size="compact"
+            theme="dark"
+            onChange={(token) => { setCaptchaToken(token); setCaptchaError(false); }}
+            onExpired={() => setCaptchaToken(null)}
+            onErrored={() => { setCaptchaToken(null); setCaptchaError(true); }}
+          />
+          <p className="captcha-help" role={captchaError ? 'alert' : undefined}>
+            {captchaError ? 'Verification could not load. Refresh the page or ' : 'Complete the verification before sending, or '}
+            <a href="mailto:jasonmorgan.dev@gmail.com">email me directly</a>.
+          </p>
+        </div>
+      )}
+
+      <button type="submit" disabled={status === 'sending' || Boolean(captchaSiteKey && !captchaToken)}>
         <FaRegPaperPlane /> {status === 'sending' ? 'SENDING...' : 'SEND MESSAGE'}
       </button>
 

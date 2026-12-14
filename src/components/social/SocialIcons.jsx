@@ -6,15 +6,15 @@ import "./SocialIcons.css"
 
 
 const SocialIcons = () => {
-  const linkedInUrl = 'https://www.linkedin.com/in/jason-morgan-907033b2';
+  const linkedInUrl = 'https://www.linkedin.com/in/jason-morgan-dev/';
   const githubUrl = 'https://github.com/okrayum';
   return (
     <>
       <div className="socialIcons">
-        <a href={githubUrl} target="_blank" rel="noopener noreferrer">
+        <a href={githubUrl} aria-label="GitHub" target="_blank" rel="noopener noreferrer">
           <FaGithub size={40} className='envelopeIcon' />
         </a>
-        <a href={linkedInUrl} target="_blank" rel="noopener noreferrer">
+        <a href={linkedInUrl} aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
           <ImLinkedin size={40} className='phoneIcon' />
         </a>
       </div>

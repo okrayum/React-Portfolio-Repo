@@ -10,7 +10,7 @@ const Contact = () => {
   return (
     <div id="contact" className="contact">
 
-      <h1 className="aboutName">Contact Me</h1>
+      <h2 className="aboutName">Contact Me</h2>
       <div className="divider"></div>
 
       <div className="contactDetails">

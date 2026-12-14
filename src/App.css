@@ -22,3 +22,10 @@ body {
   display: flex;
   flex-direction: column;
 }
+
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid #ffdc7a;
+  outline-offset: 4px;
+}
+
+#home, #about, #projects, #contact { scroll-margin-top: 3.5rem; }
