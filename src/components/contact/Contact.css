@@ -29,6 +29,10 @@
   margin-bottom: 1em;
 }
 
+.contactDetails p { display: flex; align-items: center; gap: 0.65rem; }
+.contactDetails svg { flex: 0 0 auto; margin-top: 0; }
+.contactDetails a { min-width: 0; color: inherit; text-underline-offset: 0.2em; }
+
 .locationIcon {
   margin-top: 1em;
 }

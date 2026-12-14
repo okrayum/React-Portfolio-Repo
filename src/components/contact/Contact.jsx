@@ -14,11 +14,11 @@ const Contact = () => {
       <div className="divider"></div>
 
       <div className="contactDetails">
-        <p><GoLocation size={35} className='locationIcon' /> Phoenix, US</p>
+        <p><GoLocation size={35} className='locationIcon' aria-hidden="true" /> <span>Phoenix, US</span></p>
 
-        <p><AiOutlinePhone size={35} className='phoneIcon' /> Phone: 602-730-1977</p>
+        <p><AiOutlinePhone size={35} className='phoneIcon' aria-hidden="true" /> <a href="tel:+16027301977">602-730-1977</a></p>
         
-        <p><RxEnvelopeClosed size={35} className='envelopeIcon' /> Email: jasonmorgan.dev@gmail.com</p>
+        <p><RxEnvelopeClosed size={35} className='envelopeIcon' aria-hidden="true" /> <a href="mailto:jasonmorgan.dev@gmail.com">jasonmorgan.dev@gmail.com</a></p>
       </div>
 
       <p className="aboutMe aboutContact">Let's get in touch. Send me a message:</p>
